@@ -247,15 +247,49 @@ function selectSubject(subjectId) {
 
 
 
-function startQuiz(t){
-topic=t;
-index=0;
-correct=0;
-attempted=0;  
-selected=-1;
-show("quiz");
-  
-document.getElementById("attemptedCount").textContent="Attempted: 0 / "+sample.length;loadQuestion();
+async function startQuiz(t){
+  topic = t;
+  index = 0;
+  correct = 0;
+  attempted = 0;
+  selected = -1;
+
+  show("quiz");
+
+  document.getElementById("questionText").textContent = "Loading questions...";
+  document.getElementById("options").innerHTML = "";
+  document.getElementById("attemptedCount").textContent = "Attempted: 0";
+
+  try {
+    const response = await fetch(
+      API_URL + "?action=questions&subject=" +
+      encodeURIComponent(subject) +
+      "&topic=" +
+      encodeURIComponent(topic)
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load questions");
+    }
+
+    const data = await response.json();
+
+    if (!data.length) {
+      document.getElementById("questionText").textContent =
+        "No active questions found for this topic.";
+      document.getElementById("nextBtn").style.display = "none";
+      return;
+    }
+
+    quizQuestions = data;
+    document.getElementById("nextBtn").style.display = "block";
+    loadQuestion();
+
+  } catch (error) {
+    document.getElementById("questionText").textContent =
+      "Unable to load questions. Please try again.";
+    console.error(error);
+  }
 }
 
 function loadQuestion(){
