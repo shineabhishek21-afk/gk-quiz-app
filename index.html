@@ -1,234 +1,243 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>GK Quiz Arena</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
-    }
-
-    .app {
-      max-width: 480px;
-      margin: auto;
-      padding: 24px 18px;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-      color: #60a5fa;
-    }
-
-    .profile {
-      background: #1e293b;
-      padding: 10px 14px;
-      border-radius: 30px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      padding: 28px 22px;
-      border-radius: 24px;
-      margin-bottom: 26px;
-    }
-
-    .hero h1 {
-      font-size: 28px;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #e0e7ff;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .section-title {
-      font-size: 18px;
-      margin-bottom: 16px;
-    }
-
-    .actions {
-      display: grid;
-      gap: 16px;
-    }
-
-    .action-card {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 22px;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: transform .2s;
-    }
-
-    .action-card:active {
-      transform: scale(.98);
-    }
-
-    .icon {
-      width: 56px;
-      height: 56px;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      font-size: 28px;
-      background: #334155;
-    }
-
-    .live .icon {
-      background: #1d4ed8;
-    }
-
-    .reattempt .icon {
-      background: #6d28d9;
-    }
-
-    .action-card h2 {
-      font-size: 19px;
-      margin-bottom: 5px;
-    }
-
-    .action-card p {
-      color: #94a3b8;
-      font-size: 13px;
-    }
-
-    .arrow {
-      margin-left: auto;
-      color: #94a3b8;
-      font-size: 22px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .stat {
-      background: #1e293b;
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px solid #334155;
-    }
-
-    .stat strong {
-      font-size: 22px;
-      color: #60a5fa;
-      display: block;
-    }
-
-    .stat span {
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 35px;
-      color: #64748b;
-      font-size: 12px;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Arena</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
+.container{max-width:520px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-size:23px;font-weight:800;color:#60a5fa}
+.pill{background:#172554;padding:8px 13px;border-radius:20px;color:#93c5fd;font-size:12px}
+.card{background:#111c30;border:1px solid #26354d;border-radius:20px;padding:22px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);border:0}
+h1{font-size:29px;line-height:1.2;margin:5px 0 12px}
+h2{font-size:21px;margin:0 0 14px}
+p{color:#a9b8cc;line-height:1.6}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#2563eb;color:white;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button.secondary{background:#17243a;border:1px solid #334155;color:#e2e8f0}
+button.option{background:#17243a;border:1px solid #334155;text-align:left}
+button.option.selected{border:2px solid #60a5fa;background:#1e3a5f}
+button:disabled{opacity:.5}
+.small{font-size:13px;color:#94a3b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#17243a;border-radius:14px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:23px;margin-bottom:5px}
+.hide{display:none}
+.progress{height:8px;background:#1e293b;border-radius:10px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:#60a5fa;width:0}
+#timer{color:#fbbf24;font-weight:bold}
+.topic{display:block}
+</style>
 </head>
-
 <body>
-  <div class="app">
+<div class="container">
 
-    <header class="header">
-      <div class="logo">GK ARENA</div>
-      <div class="profile">👤 Participant</div>
-    </header>
+<header>
+<div class="logo">⚡ GK ARENA</div>
+<div class="pill">Quiz Player</div>
+</header>
 
-    <section class="hero">
-      <h1>Challenge<br>your knowledge.</h1>
-      <p>Test your skills, compete with others and improve every day.</p>
-    </section>
+<section id="home">
+<div class="card hero">
+<p>YOUR KNOWLEDGE. YOUR CHALLENGE.</p>
+<h1>Challenge your knowledge.</h1>
+<p>Learn. Practice. Improve every day.</p>
+</div>
 
-    <h2 class="section-title">Choose your mode</h2>
+<div class="card">
+<h2>🎯 Live Test</h2>
+<p>Participate in available quiz sessions.</p>
+<button onclick="startMode('live')">Start Live Test</button>
+</div>
 
-    <div class="actions">
+<div class="card">
+<h2>📚 Reattempt</h2>
+<p>Practice questions and improve your score.</p>
+<button class="secondary" onclick="startMode('practice')">Start Practice</button>
+</div>
 
-      <div class="action-card live" onclick="openLiveTest()">
-        <div class="icon">⚡</div>
-        <div>
-          <h2>Live Test</h2>
-          <p>Join currently available tests</p>
-        </div>
-        <div class="arrow">›</div>
-      </div>
+<div class="grid">
+<div class="stat"><strong>∞</strong><span class="small">Practice</span></div>
+<div class="stat"><strong>GK</strong><span class="small">Knowledge</span></div>
+</div>
+</section>
 
-      <div class="action-card reattempt" onclick="openReattempt()">
-        <div class="icon">🔄</div>
-        <div>
-          <h2>Reattempt</h2>
-          <p>Practice tests again</p>
-        </div>
-        <div class="arrow">›</div>
-      </div>
+<section id="subjects" class="hide">
+<div class="card">
+<h2>Select Subject</h2>
+<p>Choose a subject to continue.</p>
+<div id="subjectList"></div>
+<button class="secondary" onclick="goHome()">← Back</button>
+</div>
+</section>
 
-    </div>
+<section id="topics" class="hide">
+<div class="card">
+<h2 id="topicTitle">Select Topic</h2>
+<p>Choose your test topic.</p>
+<div id="topicList"></div>
+<button class="secondary" onclick="show('subjects')">← Back</button>
+</div>
+</section>
 
-    <div class="stats">
-      <div class="stat">
-        <strong>50 sec</strong>
-        <span>Per question</span>
-      </div>
+<section id="quiz" class="hide">
+<div class="card">
+<div class="grid">
+<div class="stat"><strong id="qCount">1/5</strong><span class="small">Question</span></div>
+<div class="stat"><strong id="timer">15</strong><span class="small">Seconds</span></div>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="questionText"></p>
+<div id="options"></div>
+<button id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+</div>
+</section>
 
-      <div class="stat">
-        <strong>∞</strong>
-        <span>Practice attempts</span>
-      </div>
-    </div>
+<section id="result" class="hide">
+<div class="card hero">
+<h1>Test Completed!</h1>
+<p>Your test results are ready.</p>
+</div>
+<div class="card">
+<div class="grid">
+<div class="stat"><strong id="score"></strong><span class="small">Correct Answers</span></div>
+<div class="stat"><strong id="percentage"></strong><span class="small">Accuracy</span></div>
+</div>
+<p id="resultMessage"></p>
+<button onclick="goHome()">Return Home</button>
+<button class="secondary" onclick="restart()">Reattempt</button>
+</div>
+</section>
 
-    <div class="footer">
-      GK Arena · Learn · Practice · Compete
-    </div>
+</div>
 
-  </div>
+<script>
+const subjects={
+"History":["Ancient History","Medieval History","Modern History"],
+"Geography":["Indian Geography","World Geography","Physical Geography"],
+"Polity":["Constitution","Fundamental Rights","Government"],
+"Science":["Physics","Chemistry","Biology"],
+"English":["Grammar","Vocabulary","Comprehension"],
+"Mathematics":["Arithmetic","Algebra","Geometry"]
+};
 
-  <script>
-    function openLiveTest() {
-      alert("Live Test section will be connected next.");
-    }
+const sample=[
+{q:"What is the capital of India?",o:["Mumbai","New Delhi","Kolkata","Chennai"],a:1},
+{q:"Which planet is known as the Red Planet?",o:["Venus","Jupiter","Mars","Saturn"],a:2},
+{q:"What is the national animal of India?",o:["Lion","Elephant","Tiger","Leopard"],a:2},
+{q:"How many sides does a hexagon have?",o:["Five","Six","Seven","Eight"],a:1},
+{q:"Which is the largest ocean on Earth?",o:["Atlantic","Indian","Arctic","Pacific"],a:3}
+];
 
-    function openReattempt() {
-      alert("Reattempt section will be connected next.");
-    }
-  </script>
+let mode="practice",subject="",topic="",index=0,correct=0,selected=-1,seconds=15,interval=null;
 
+function show(id){
+["home","subjects","topics","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hide"));
+document.getElementById(id).classList.remove("hide");
+}
+
+function goHome(){clearInterval(interval);show("home");}
+
+function startMode(m){
+mode=m;
+if(m==="live"){alert("Live sessions will be connected to your session database in the next development step.");}
+show("subjects");
+const list=document.getElementById("subjectList");
+list.innerHTML="";
+Object.keys(subjects).forEach(s=>{
+let b=document.createElement("button");
+b.textContent=s;
+b.className="secondary";
+b.onclick=()=>selectSubject(s);
+list.appendChild(b);
+});
+}
+
+function selectSubject(s){
+subject=s;
+show("topics");
+document.getElementById("topicTitle").textContent=s+" Topics";
+let list=document.getElementById("topicList");
+list.innerHTML="";
+subjects[s].forEach(t=>{
+let b=document.createElement("button");
+b.textContent=t;
+b.className="secondary";
+b.onclick=()=>startQuiz(t);
+list.appendChild(b);
+});
+}
+
+function startQuiz(t){
+topic=t;
+index=0;
+correct=0;
+selected=-1;
+show("quiz");
+loadQuestion();
+}
+
+function loadQuestion(){
+clearInterval(interval);
+seconds=15;
+selected=-1;
+document.getElementById("timer").textContent=seconds;
+document.getElementById("qCount").textContent=(index+1)+"/"+sample.length;
+document.getElementById("progressBar").style.width=((index+1)/sample.length*100)+"%";
+document.getElementById("questionText").textContent=sample[index].q;
+let box=document.getElementById("options");
+box.innerHTML="";
+sample[index].o.forEach((opt,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=String.fromCharCode(65+i)+". "+opt;
+b.onclick=()=>choose(i,b);
+box.appendChild(b);
+});
+document.getElementById("nextBtn").textContent=index===sample.length-1?"Finish Test":"Next Question →";
+interval=setInterval(()=>{
+seconds--;
+document.getElementById("timer").textContent=seconds;
+if(seconds<=0){clearInterval(interval);nextQuestion();}
+},1000);
+}
+
+function choose(i,b){
+if(selected!==-1)return;
+selected=i;
+clearInterval(interval);
+document.querySelectorAll("#options button").forEach((x,j)=>{
+x.disabled=true;
+if(j===sample[index].a)x.style.background="#166534";
+else if(j===i)x.style.background="#991b1b";
+});
+if(i===sample[index].a)correct++;
+}
+
+function nextQuestion(){
+clearInterval(interval);
+if(index<sample.length-1){
+index++;
+loadQuestion();
+}else finish();
+}
+
+function finish(){
+show("result");
+document.getElementById("score").textContent=correct+"/"+sample.length;
+let pct=Math.round(correct/sample.length*100);
+document.getElementById("percentage").textContent=pct+"%";
+document.getElementById("resultMessage").textContent=
+"Subject: "+subject+" | Topic: "+topic+" | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
+}
+
+function restart(){
+startQuiz(topic);
+}
+</script>
 </body>
 </html>
