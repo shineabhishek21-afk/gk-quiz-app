@@ -291,30 +291,41 @@ async function startQuiz(t){
     console.error(error);
   }
 }
-
 function loadQuestion(){
-clearInterval(interval);
-seconds=50;
-selected=-1;
-document.getElementById("timer").textContent=seconds;
-document.getElementById("qCount").textContent=(index+1)+"/"+sample.length;
-document.getElementById("progressBar").style.width=((index+1)/sample.length*100)+"%";
-document.getElementById("questionText").textContent=sample[index].q;
-let box=document.getElementById("options");
-box.innerHTML="";
-sample[index].o.forEach((opt,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=String.fromCharCode(65+i)+". "+opt;
-b.onclick=()=>choose(i,b);
-box.appendChild(b);
-});
-document.getElementById("nextBtn").textContent=index===sample.length-1?"Finish Test":"Next Question →";
-interval=setInterval(()=>{
-seconds--;
-document.getElementById("timer").textContent=seconds;
-if(seconds<=0){clearInterval(interval);nextQuestion();}
-},1000);
+  clearInterval(interval);
+  selected=-1;
+
+  let q=quizQuestions[index];
+  seconds=Number(q.timeLimit)||50;
+
+  document.getElementById("timer").textContent=seconds;
+  document.getElementById("qCount").textContent=(index+1)+"/"+quizQuestions.length;
+  document.getElementById("progressBar").style.width=((index+1)/quizQuestions.length*100)+"%";
+  document.getElementById("questionText").textContent=q.question;
+
+  let box=document.getElementById("options");
+  box.innerHTML="";
+
+  let opts=[q.optionA,q.optionB,q.optionC,q.optionD];
+
+  opts.forEach((opt,i)=>{
+    let b=document.createElement("button");
+    b.className="option";
+    b.textContent=String.fromCharCode(65+i)+". "+opt;
+    b.onclick=()=>choose(i,b);
+    box.appendChild(b);
+  });
+
+  document.getElementById("nextBtn").textContent=index===quizQuestions.length-1?"Finish Test":"Next Question →";
+
+  interval=setInterval(()=>{
+    seconds--;
+    document.getElementById("timer").textContent=seconds;
+    if(seconds<=0){
+      clearInterval(interval);
+      nextQuestion();
+    }
+  },1000);
 }
 
 function choose(i,b){
