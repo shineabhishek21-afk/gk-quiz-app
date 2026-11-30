@@ -150,6 +150,158 @@ let dataLoaded = false;
   
 
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Arena</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
+.container{max-width:520px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-size:23px;font-weight:800;color:#60a5fa}
+.pill{background:#172554;padding:8px 13px;border-radius:20px;color:#93c5fd;font-size:12px}
+.card{background:#111c30;border:1px solid #26354d;border-radius:20px;padding:22px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);border:0}
+h1{font-size:29px;line-height:1.2;margin:5px 0 12px}
+h2{font-size:21px;margin:0 0 14px}
+p{color:#a9b8cc;line-height:1.6}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#2563eb;color:white;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button.secondary{background:#17243a;border:1px solid #334155;color:#e2e8f0}
+button.option{background:#17243a;border:1px solid #334155;text-align:left}
+button.option.selected{border:2px solid #60a5fa;background:#1e3a5f}
+button:disabled{opacity:.5}
+.small{font-size:13px;color:#94a3b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#17243a;border-radius:14px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:23px;margin-bottom:5px}
+.hide{display:none}
+.progress{height:8px;background:#1e293b;border-radius:10px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:#60a5fa;width:0}
+
+#timer{color:#fbbf24;font-weight:bold}
+.topic{display:block}
+
+.live-light{
+  display:inline-block;
+  width:13px;
+  height:13px;
+  background:#ff0000;
+  border-radius:50%;
+  margin-right:8px;
+  box-shadow:0 0 12px #ff0000;
+  animation:livePulse 0.8s infinite ease-in-out;
+}
+
+@keyframes livePulse{
+  0%,100%{
+    transform:scale(1);
+    opacity:1;
+    box-shadow:0 0 15px #ff0000;
+  }
+  50%{
+    transform:scale(0.35);
+    opacity:0.35;
+    box-shadow:0 0 2px #ff0000;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div class="logo">⚡ GK ARENA</div>
+<div class="pill">Quiz Player</div>
+</header>
+
+<section id="home">
+<div class="card hero">
+<p>YOUR KNOWLEDGE. YOUR CHALLENGE.</p>
+<h1>Challenge your knowledge.</h1>
+<p>Learn. Practice. Improve every day.</p>
+</div>
+
+<div class="card">
+<h2>🎯 Live Test</h2>
+<p>Participate in available quiz sessions.</p>
+<button onclick="startMode('live')">Start Live Test</button>
+</div>
+
+<div class="card">
+<h2>📚 Reattempt</h2>
+<p>Practice questions and improve your score.</p>
+<button class="secondary" onclick="startMode('practice')">Start Practice</button>
+</div>
+
+<div class="grid">
+<div class="stat"><strong>∞</strong><span class="small">Practice</span></div>
+<div class="stat"><strong>GK</strong><span class="small">Knowledge</span></div>
+</div>
+</section>
+
+<section id="subjects" class="hide">
+<div class="card">
+<h2>Select Subject</h2>
+<p>Choose a subject to continue.</p>
+<div id="subjectList"></div>
+<button class="secondary" onclick="goHome()">← Back</button>
+</div>
+</section>
+
+<section id="topics" class="hide">
+<div class="card">
+<h2 id="topicTitle">Select Topic</h2>
+<p>Choose your test topic.</p>
+<div id="topicList"></div>
+<button class="secondary" onclick="show('subjects')">← Back</button>
+</div>
+</section>
+
+<section id="quiz" class="hide">
+<div class="card">
+<div class="grid">
+<div class="stat"><strong id="qCount">1/5</strong><span class="small">Question</span></div>
+<div class="stat"><strong id="timer">50</strong><span class="small">Seconds</span></div>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="attemptedCount">Attempted: 0 / 5</p>  
+<p id="questionText"></p>
+<div id="options"></div>
+<button id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+</div>
+</section>
+
+<section id="result" class="hide">
+<div class="card hero">
+<h1>Test Completed!</h1>
+<p>Your test results are ready.</p>
+</div>
+<div class="card">
+<div class="grid">
+<div class="stat"><strong id="score"></strong><span class="small">Correct Answers</span></div>
+<div class="stat"><strong id="percentage"></strong><span class="small">Accuracy</span></div>
+</div>
+<p id="resultMessage"></p>
+<button onclick="goHome()">Return Home</button>
+<button class="secondary" onclick="restart()">Reattempt</button>
+</div>
+</section>
+
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyrl0lxCGxsD5nZG6v9zpaXOextJiCz7023tAgdtqrvC6aDlP0rQKhR8fGLWrkHY8M_Uw/exec";
+let subjects = {};
+let subjectData = [];
+let topicData = [];
+let dataLoaded = false;  
+  
+
+
 const sample=[
 {q:"What is the capital of India?",o:["Mumbai","New Delhi","Kolkata","Chennai"],a:1},
 {q:"Which planet is known as the Red Planet?",o:["Venus","Jupiter","Mars","Saturn"],a:2},
@@ -327,6 +479,46 @@ function loadQuestion(){
     }
   },1000);
 }
+function choose(i,b){
+  if(selected!==-1)return;
+  selected=i;
+  attempted++;
+
+  document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+quizQuestions.length;
+  clearInterval(interval);
+
+  let q=quizQuestions[index];
+  let answer=String(q.correctAnswer).trim().toUpperCase();
+  let options=[q.optionA,q.optionB,q.optionC,q.optionD];
+
+  let correctIndex=-1;
+
+  if(["A","B","C","D"].includes(answer)){
+    correctIndex=answer.charCodeAt(0)-65;
+  }
+  else if(["1","2","3","4"].includes(answer)){
+    correctIndex=Number(answer)-1;
+  }
+  else{
+    correctIndex=options.findIndex(opt=>String(opt).trim().toUpperCase()===answer);
+  }
+
+  document.querySelectorAll("#options button").forEach((x,j)=>{
+    x.disabled=true;
+
+    if(j===correctIndex){
+      x.style.background="#166534";
+    }
+    else if(j===i){
+      x.style.background="#991b1b";
+    }
+  });
+
+  if(i===correctIndex){
+    correct++;
+  }
+}
+
 function nextQuestion(){
   clearInterval(interval);
 
@@ -355,30 +547,257 @@ function finish(){
     " | Topic: "+topic+
     " | Attempted: "+attempted+"/"+total+
     " | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
-}  
+}
+function restart(){
+startQuiz(topic);
+}
+
+async function loadSubjectsAndTopics() {
+  try {
+    const subjectResponse = await fetch(API_URL + "?action=subjects");
+    const topicResponse = await fetch(API_URL + "?action=topics");
+
+    if (!subjectResponse.ok || !topicResponse.ok) {
+      throw new Error("Could not load spreadsheet data");
+    }
+
+    subjectData = await subjectResponse.json();
+    topicData = await topicResponse.json();
+
+    subjects = {};
+
+    subjectData.forEach(s => {
+      subjects[s.subjectName] = topicData
+        .filter(t => t.subjectId === s.subjectId)
+        .map(t => t.topicName);
+    });
+
+    dataLoaded = true;
+
+    console.log("Subjects loaded:", subjectData);
+    console.log("Topics loaded:", topicData);
+
+  } catch (error) {
+    console.error("Loading error:", error);
+    alert("Could not load subjects and topics. Please check your internet connection.");
+  }
+}
+
+
+loadSubjectsAndTopics();
+
+</script>
+</body>
+</html>
+
+let mode="practice",subject="",topic="",index=0,correct=0,attempted=0,selected=-1,seconds=50,interval=null;
+let quizQuestions = [];
+function show(id){
+["home","subjects","topics","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hide"));
+document.getElementById(id).classList.remove("hide");
+}
+
+function goHome(){clearInterval(interval);show("home");}
+
+async function startMode(m) {
+  mode = m;
+
+  if (!dataLoaded) {
+    await loadSubjectsAndTopics();
+  }
+
+  show("subjects");
+
+  const list = document.getElementById("subjectList");
+  list.innerHTML = "";
+
+  const availableSubjects = subjectData.filter(s =>
+    m === "live"
+      ? String(s.status).trim().toUpperCase() === "ON"
+      : true
+  );
+
+  availableSubjects.forEach(s => {
+    let b = document.createElement("button");
+    b.textContent = s.subjectName;
+    b.className = "secondary";
+
+    if (m === "live") {
+      b.innerHTML = '<span class="live-light"></span>' + s.subjectName + ' LIVE';
+    }
+
+    b.onclick = () => selectSubject(s.subjectId);
+    list.appendChild(b);
+  });
+
+  if (availableSubjects.length === 0) {
+    list.textContent = m === "live"
+      ? "No live subjects are available right now."
+      : "No subjects found.";
+  }
+}
+
+function selectSubject(subjectId) {
+  const selectedSubject = subjectData.find(s => s.subjectId === subjectId);
+
+  if (!selectedSubject) return;
+
+  subject = selectedSubject.subjectName;
+
+  show("topics");
+
+  document.getElementById("topicTitle").textContent = subject + " Topics";
+
+  const list = document.getElementById("topicList");
+  list.innerHTML = "";
+
+  const availableTopics = topicData.filter(t =>
+    t.subjectId === subjectId &&
+    (
+      mode === "live"
+        ? String(t.status).trim().toUpperCase() === "ON"
+        : true
+    )
+  );
+
+  availableTopics.forEach(t => {
+    let b = document.createElement("button");
+    b.textContent = t.topicName;
+    b.className = "secondary";
+    b.onclick = () => startQuiz(t.topicName);
+    list.appendChild(b);
+  });
+
+  if (availableTopics.length === 0) {
+    list.textContent = mode === "live"
+      ? "No live topics are available in this subject."
+      : "No topics found.";
+  }
+}
+
+
+
+
+
+async function startQuiz(t){
+  topic = t;
+  index = 0;
+  correct = 0;
+  attempted = 0;
+  selected = -1;
+
+  show("quiz");
+
+  document.getElementById("questionText").textContent = "Loading questions...";
+  document.getElementById("options").innerHTML = "";
+  document.getElementById("attemptedCount").textContent = "Attempted: 0";
+
+  try {
+    const response = await fetch(
+      API_URL + "?action=questions&subject=" +
+      encodeURIComponent(subject) +
+      "&topic=" +
+      encodeURIComponent(topic)
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load questions");
+    }
+
+    const data = await response.json();
+
+    if (!data.length) {
+      document.getElementById("questionText").textContent =
+        "No active questions found for this topic.";
+      document.getElementById("nextBtn").style.display = "none";
+      return;
+    }
+
+    quizQuestions = data;
+    document.getElementById("nextBtn").style.display = "block";
+    loadQuestion();
+
+  } catch (error) {
+    document.getElementById("questionText").textContent =
+      "Unable to load questions. Please try again.";
+    console.error(error);
+  }
+}
+function loadQuestion(){
+  clearInterval(interval);
+  selected=-1;
+
+  let q=quizQuestions[index];
+  seconds=Number(q.timeLimit)||50;
+
+  document.getElementById("timer").textContent=seconds;
+  document.getElementById("qCount").textContent=(index+1)+"/"+quizQuestions.length;
+  document.getElementById("progressBar").style.width=((index+1)/quizQuestions.length*100)+"%";
+  document.getElementById("questionText").textContent=q.question;
+
+  let box=document.getElementById("options");
+  box.innerHTML="";
+
+  let opts=[q.optionA,q.optionB,q.optionC,q.optionD];
+
+  opts.forEach((opt,i)=>{
+    let b=document.createElement("button");
+    b.className="option";
+    b.textContent=String.fromCharCode(65+i)+". "+opt;
+    b.onclick=()=>choose(i,b);
+    box.appendChild(b);
+  });
+
+  document.getElementById("nextBtn").textContent=index===quizQuestions.length-1?"Finish Test":"Next Question →";
+
+  interval=setInterval(()=>{
+    seconds--;
+    document.getElementById("timer").textContent=seconds;
+    if(seconds<=0){
+      clearInterval(interval);
+      nextQuestion();
+    }
+  },1000);
+}
 function choose(i,b){
-if(selected!==-1)return;
-selected=i;
-attempted++;
-document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+sample.length;
-clearInterval(interval);
+  if(selected!==-1)return;
+  selected=i;
+  attempted++;
 
-document.querySelectorAll("#options button").forEach((x,j)=>{
-x.disabled=true;
+  document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+quizQuestions.length;
+  clearInterval(interval);
 
-if(j===sample[index].a){
-x.style.background="#166534";
-}
-else if(j===i){
-x.style.background="#991b1b";
-}
-});
+  let q=quizQuestions[index];
+  let answer=String(q.correctAnswer).trim().toUpperCase();
+  let options=[q.optionA,q.optionB,q.optionC,q.optionD];
 
-if(i===sample[index].a){
-correct++;
-}
-}
+  let correctIndex=-1;
 
+  if(["A","B","C","D"].includes(answer)){
+    correctIndex=answer.charCodeAt(0)-65;
+  }
+  else if(["1","2","3","4"].includes(answer)){
+    correctIndex=Number(answer)-1;
+  }
+  else{
+    correctIndex=options.findIndex(opt=>String(opt).trim().toUpperCase()===answer);
+  }
+
+  document.querySelectorAll("#options button").forEach((x,j)=>{
+    x.disabled=true;
+
+    if(j===correctIndex){
+      x.style.background="#166534";
+    }
+    else if(j===i){
+      x.style.background="#991b1b";
+    }
+  });
+
+  if(i===correctIndex){
+    correct++;
+  }
+}
 
 function nextQuestion(){
   clearInterval(interval);
