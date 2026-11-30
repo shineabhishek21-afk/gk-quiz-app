@@ -223,7 +223,7 @@ function choose(i,b){
 if(selected!==-1)return;
 selected=i;
 attempted++;
-document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+sample.length;  
+document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+sample.length;
 clearInterval(interval);
 
 document.querySelectorAll("#options button").forEach((x,j)=>{
@@ -239,10 +239,6 @@ x.style.background="#991b1b";
 
 if(i===sample[index].a){
 correct++;
-alert("Correct Answer! Well done.");
-}
-else{
-alert("Incorrect Answer. The correct answer is: "+sample[index].o[sample[index].a]);
 }
 }
 
