@@ -4,525 +4,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GK Arena</title>
+<title>GK ARENA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
-.container{max-width:520px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.logo{font-size:23px;font-weight:800;color:#60a5fa}
-.pill{background:#172554;padding:8px 13px;border-radius:20px;color:#93c5fd;font-size:12px}
-.card{background:#111c30;border:1px solid #26354d;border-radius:20px;padding:22px;margin-bottom:16px}
-.hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);border:0}
-h1{font-size:29px;line-height:1.2;margin:5px 0 12px}
-h2{font-size:21px;margin:0 0 14px}
-p{color:#a9b8cc;line-height:1.6}
-button{width:100%;padding:16px;border:0;border-radius:14px;background:#2563eb;color:white;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
-button.secondary{background:#17243a;border:1px solid #334155;color:#e2e8f0}
-button.option{background:#17243a;border:1px solid #334155;text-align:left}
-button.option.selected{border:2px solid #60a5fa;background:#1e3a5f}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#fff}
+header{padding:22px 16px;text-align:center;background:#151d35;border-bottom:1px solid #293657}
+header h1{margin:0;color:#65d6ff;font-size:28px}
+header p{margin:7px 0 0;color:#b8c5df}
+main{max-width:650px;margin:auto;padding:18px}
+.panel{background:#151d35;border:1px solid #293657;border-radius:16px;padding:20px;margin:14px 0}
+h2{margin-top:0;color:#65d6ff}
+button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:10px;background:#2676df;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button.secondary{background:#34415e}
 button:disabled{opacity:.5}
-.small{font-size:13px;color:#94a3b8}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#17243a;border-radius:14px;padding:16px;text-align:center}
-.stat strong{display:block;font-size:23px;margin-bottom:5px}
-.hide{display:none}
-.progress{height:8px;background:#1e293b;border-radius:10px;overflow:hidden;margin:14px 0}
-.progress div{height:100%;background:#60a5fa;width:0}
-
-#timer{color:#fbbf24;font-weight:bold}
-.topic{display:block}
-
-.live-light{
-  display:inline-block;
-  width:13px;
-  height:13px;
-  background:#ff0000;
-  border-radius:50%;
-  margin-right:8px;
-  box-shadow:0 0 12px #ff0000;
-  animation:livePulse 0.8s infinite ease-in-out;
-}
-
-@keyframes livePulse{
-  0%,100%{
-    transform:scale(1);
-    opacity:1;
-    box-shadow:0 0 15px #ff0000;
-  }
-  50%{
-    transform:scale(0.35);
-    opacity:0.35;
-    box-shadow:0 0 2px #ff0000;
-  }
-}
+.item{padding:15px;margin:10px 0;background:#202c49;border:1px solid #34415e;border-radius:10px;cursor:pointer}
+.item:active{background:#344b77}
+.option{padding:14px;margin:10px 0;background:#202c49;border:2px solid #34415e;border-radius:10px;cursor:pointer}
+.option.correct{background:#145b3a;border-color:#39d98a}
+.option.wrong{background:#682d3a;border-color:#ff6377}
+.option.disabled{pointer-events:none}
+.small{color:#aab8d3;font-size:13px}
+#timer{font-size:22px;font-weight:bold;color:#ffd166}
+#feedback{font-weight:bold;min-height:24px;margin:12px 0}
+.hidden{display:none}
+.progress{height:8px;background:#34415e;border-radius:8px;overflow:hidden;margin:12px 0}
+#progressBar{height:100%;width:0;background:#65d6ff}
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
-<div class="logo">⚡ GK ARENA</div>
-<div class="pill">Quiz Player</div>
+<h1>GK ARENA</h1>
+<p>Learn • Practice • Compete</p>
 </header>
 
-<section id="home">
-<div class="card hero">
-<p>YOUR KNOWLEDGE. YOUR CHALLENGE.</p>
-<h1>Challenge your knowledge.</h1>
-<p>Learn. Practice. Improve every day.</p>
-</div>
+<main>
 
-<div class="card">
-<h2>🎯 Live Test</h2>
-<p>Participate in available quiz sessions.</p>
-<button onclick="startMode('live')">Start Live Test</button>
-</div>
-
-<div class="card">
-<h2>📚 Reattempt</h2>
-<p>Practice questions and improve your score.</p>
-<button class="secondary" onclick="startMode('practice')">Start Practice</button>
-</div>
-
-<div class="grid">
-<div class="stat"><strong>∞</strong><span class="small">Practice</span></div>
-<div class="stat"><strong>GK</strong><span class="small">Knowledge</span></div>
-</div>
+<section id="home" class="panel">
+<h2>Welcome to GK ARENA</h2>
+<p>Choose your test mode.</p>
+<button onclick="startMode('live')">LIVE TEST</button>
+<button class="secondary" onclick="startMode('practice')">PRACTICE / REATTEMPT</button>
+<p class="small">Select a subject and topic to begin.</p>
 </section>
 
-<section id="subjects" class="hide">
-<div class="card">
+<section id="subjectsPage" class="panel hidden">
+<button class="secondary" onclick="goHome()">← Home</button>
 <h2>Select Subject</h2>
-<p>Choose a subject to continue.</p>
-<div id="subjectList"></div>
-<button class="secondary" onclick="goHome()">← Back</button>
-</div>
+<div id="subjectsList">Loading subjects...</div>
 </section>
 
-<section id="topics" class="hide">
-<div class="card">
-<h2 id="topicTitle">Select Topic</h2>
-<p>Choose your test topic.</p>
-<div id="topicList"></div>
-<button class="secondary" onclick="show('subjects')">← Back</button>
-</div>
+<section id="topicsPage" class="panel hidden">
+<button class="secondary" onclick="showSubjects()">← Subjects</button>
+<h2 id="subjectHeading">Select Topic</h2>
+<div id="topicsList"></div>
 </section>
 
-<section id="quiz" class="hide">
-<div class="card">
-<div class="grid">
-<div class="stat"><strong id="qCount">1/5</strong><span class="small">Question</span></div>
-<div class="stat"><strong id="timer">50</strong><span class="small">Seconds</span></div>
-</div>
+<section id="quizPage" class="panel hidden">
+<div class="small" id="quizInfo"></div>
 <div class="progress"><div id="progressBar"></div></div>
-<p id="attemptedCount">Attempted: 0 / 5</p>  
-<p id="questionText"></p>
-<div id="options"></div>
-<button id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span id="questionCount"></span>
+<span id="timer">50</span>
 </div>
+<h2 id="questionText">Question</h2>
+<div id="optionsList"></div>
+<div id="feedback"></div>
+<button id="nextButton" onclick="nextQuestion()">Next Question</button>
 </section>
 
-<section id="result" class="hide">
-<div class="card hero">
-<h1>Test Completed!</h1>
-<p>Your test results are ready.</p>
-</div>
-<div class="card">
-<div class="grid">
-<div class="stat"><strong id="score"></strong><span class="small">Correct Answers</span></div>
-<div class="stat"><strong id="percentage"></strong><span class="small">Accuracy</span></div>
-</div>
-<p id="resultMessage"></p>
-<button onclick="goHome()">Return Home</button>
-<button class="secondary" onclick="restart()">Reattempt</button>
-</div>
+<section id="resultPage" class="panel hidden">
+<h2>Test Completed!</h2>
+<h1 id="finalScore">0 / 0</h1>
+<p id="finalDetails"></p>
+<button onclick="restart()">Reattempt This Topic</button>
+<button class="secondary" onclick="showSubjects()">Choose Another Topic</button>
+<button class="secondary" onclick="goHome()">Home</button>
 </section>
 
-</div>
+</main>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbyrl0lxCGxsD5nZG6v9zpaXOextJiCz7023tAgdtqrvC6aDlP0rQKhR8fGLWrkHY8M_Uw/exec";
+
 let subjects = {};
 let subjectData = [];
 let topicData = [];
-let dataLoaded = false;  
-  
+let dataLoaded = false;
 
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GK Arena</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
-.container{max-width:520px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.logo{font-size:23px;font-weight:800;color:#60a5fa}
-.pill{background:#172554;padding:8px 13px;border-radius:20px;color:#93c5fd;font-size:12px}
-.card{background:#111c30;border:1px solid #26354d;border-radius:20px;padding:22px;margin-bottom:16px}
-.hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);border:0}
-h1{font-size:29px;line-height:1.2;margin:5px 0 12px}
-h2{font-size:21px;margin:0 0 14px}
-p{color:#a9b8cc;line-height:1.6}
-button{width:100%;padding:16px;border:0;border-radius:14px;background:#2563eb;color:white;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
-button.secondary{background:#17243a;border:1px solid #334155;color:#e2e8f0}
-button.option{background:#17243a;border:1px solid #334155;text-align:left}
-button.option.selected{border:2px solid #60a5fa;background:#1e3a5f}
-button:disabled{opacity:.5}
-.small{font-size:13px;color:#94a3b8}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#17243a;border-radius:14px;padding:16px;text-align:center}
-.stat strong{display:block;font-size:23px;margin-bottom:5px}
-.hide{display:none}
-.progress{height:8px;background:#1e293b;border-radius:10px;overflow:hidden;margin:14px 0}
-.progress div{height:100%;background:#60a5fa;width:0}
-
-#timer{color:#fbbf24;font-weight:bold}
-.topic{display:block}
-
-.live-light{
-  display:inline-block;
-  width:13px;
-  height:13px;
-  background:#ff0000;
-  border-radius:50%;
-  margin-right:8px;
-  box-shadow:0 0 12px #ff0000;
-  animation:livePulse 0.8s infinite ease-in-out;
-}
-
-@keyframes livePulse{
-  0%,100%{
-    transform:scale(1);
-    opacity:1;
-    box-shadow:0 0 15px #ff0000;
-  }
-  50%{
-    transform:scale(0.35);
-    opacity:0.35;
-    box-shadow:0 0 2px #ff0000;
-  }
-}
-</style>
-</head>
-<body>
-<div class="container">
-
-<header>
-<div class="logo">⚡ GK ARENA</div>
-<div class="pill">Quiz Player</div>
-</header>
-
-<section id="home">
-<div class="card hero">
-<p>YOUR KNOWLEDGE. YOUR CHALLENGE.</p>
-<h1>Challenge your knowledge.</h1>
-<p>Learn. Practice. Improve every day.</p>
-</div>
-
-<div class="card">
-<h2>🎯 Live Test</h2>
-<p>Participate in available quiz sessions.</p>
-<button onclick="startMode('live')">Start Live Test</button>
-</div>
-
-<div class="card">
-<h2>📚 Reattempt</h2>
-<p>Practice questions and improve your score.</p>
-<button class="secondary" onclick="startMode('practice')">Start Practice</button>
-</div>
-
-<div class="grid">
-<div class="stat"><strong>∞</strong><span class="small">Practice</span></div>
-<div class="stat"><strong>GK</strong><span class="small">Knowledge</span></div>
-</div>
-</section>
-
-<section id="subjects" class="hide">
-<div class="card">
-<h2>Select Subject</h2>
-<p>Choose a subject to continue.</p>
-<div id="subjectList"></div>
-<button class="secondary" onclick="goHome()">← Back</button>
-</div>
-</section>
-
-<section id="topics" class="hide">
-<div class="card">
-<h2 id="topicTitle">Select Topic</h2>
-<p>Choose your test topic.</p>
-<div id="topicList"></div>
-<button class="secondary" onclick="show('subjects')">← Back</button>
-</div>
-</section>
-
-<section id="quiz" class="hide">
-<div class="card">
-<div class="grid">
-<div class="stat"><strong id="qCount">1/5</strong><span class="small">Question</span></div>
-<div class="stat"><strong id="timer">50</strong><span class="small">Seconds</span></div>
-</div>
-<div class="progress"><div id="progressBar"></div></div>
-<p id="attemptedCount">Attempted: 0 / 5</p>  
-<p id="questionText"></p>
-<div id="options"></div>
-<button id="nextBtn" onclick="nextQuestion()">Next Question →</button>
-</div>
-</section>
-
-<section id="result" class="hide">
-<div class="card hero">
-<h1>Test Completed!</h1>
-<p>Your test results are ready.</p>
-</div>
-<div class="card">
-<div class="grid">
-<div class="stat"><strong id="score"></strong><span class="small">Correct Answers</span></div>
-<div class="stat"><strong id="percentage"></strong><span class="small">Accuracy</span></div>
-</div>
-<p id="resultMessage"></p>
-<button onclick="goHome()">Return Home</button>
-<button class="secondary" onclick="restart()">Reattempt</button>
-</div>
-</section>
-
-</div>
-
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbyrl0lxCGxsD5nZG6v9zpaXOextJiCz7023tAgdtqrvC6aDlP0rQKhR8fGLWrkHY8M_Uw/exec";
-let subjects = {};
-let subjectData = [];
-let topicData = [];
-let dataLoaded = false;  
-  
-
-
-const sample=[
-{q:"What is the capital of India?",o:["Mumbai","New Delhi","Kolkata","Chennai"],a:1},
-{q:"Which planet is known as the Red Planet?",o:["Venus","Jupiter","Mars","Saturn"],a:2},
-{q:"What is the national animal of India?",o:["Lion","Elephant","Tiger","Leopard"],a:2},
-{q:"How many sides does a hexagon have?",o:["Five","Six","Seven","Eight"],a:1},
-{q:"Which is the largest ocean on Earth?",o:["Atlantic","Indian","Arctic","Pacific"],a:3}
-];
-
-let mode="practice",subject="",topic="",index=0,correct=0,attempted=0,selected=-1,seconds=50,interval=null;
+let mode = "practice";
+let subject = "";
+let topic = "";
+let index = 0;
+let correct = 0;
+let attempted = 0;
+let selected = -1;
+let seconds = 50;
+let interval = null;
 let quizQuestions = [];
-function show(id){
-["home","subjects","topics","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hide"));
-document.getElementById(id).classList.remove("hide");
-}
 
-function goHome(){clearInterval(interval);show("home");}
-
-async function startMode(m) {
-  mode = m;
-
-  if (!dataLoaded) {
-    await loadSubjectsAndTopics();
-  }
-
-  show("subjects");
-
-  const list = document.getElementById("subjectList");
-  list.innerHTML = "";
-
-  const availableSubjects = subjectData.filter(s =>
-    m === "live"
-      ? String(s.status).trim().toUpperCase() === "ON"
-      : true
-  );
-
-  availableSubjects.forEach(s => {
-    let b = document.createElement("button");
-    b.textContent = s.subjectName;
-    b.className = "secondary";
-
-    if (m === "live") {
-      b.innerHTML = '<span class="live-light"></span>' + s.subjectName + ' LIVE';
-    }
-
-    b.onclick = () => selectSubject(s.subjectId);
-    list.appendChild(b);
+function showPage(pageId){
+  ["home","subjectsPage","topicsPage","quizPage","resultPage"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
   });
-
-  if (availableSubjects.length === 0) {
-    list.textContent = m === "live"
-      ? "No live subjects are available right now."
-      : "No subjects found.";
-  }
+  document.getElementById(pageId).classList.remove("hidden");
 }
 
-function selectSubject(subjectId) {
-  const selectedSubject = subjectData.find(s => s.subjectId === subjectId);
-
-  if (!selectedSubject) return;
-
-  subject = selectedSubject.subjectName;
-
-  show("topics");
-
-  document.getElementById("topicTitle").textContent = subject + " Topics";
-
-  const list = document.getElementById("topicList");
-  list.innerHTML = "";
-
-  const availableTopics = topicData.filter(t =>
-    t.subjectId === subjectId &&
-    (
-      mode === "live"
-        ? String(t.status).trim().toUpperCase() === "ON"
-        : true
-    )
-  );
-
-  availableTopics.forEach(t => {
-    let b = document.createElement("button");
-    b.textContent = t.topicName;
-    b.className = "secondary";
-    b.onclick = () => startQuiz(t.topicName);
-    list.appendChild(b);
-  });
-
-  if (availableTopics.length === 0) {
-    list.textContent = mode === "live"
-      ? "No live topics are available in this subject."
-      : "No topics found.";
-  }
+async function apiGet(action,params={}){
+  const query = new URLSearchParams({action,...params});
+  const response = await fetch(API_URL + "?" + query.toString());
+  if(!response.ok) throw new Error("Server connection failed");
+  return await response.json();
 }
 
+function getStatus(row){
+  return String(row.Status || row.status || "").trim().toUpperCase();
+}
 
+function getSubjectId(row){
+  return String(row.SubjectID || row.SubjectId || row.subjectId || row.Subject || row.subject || row.ID || row.id || "").trim();
+}
 
+function getSubjectName(row){
+  return String(row.SubjectName || row.Subject || row.subject || row.Name || row.name || "").trim();
+}
 
+function getTopicSubject(row){
+  return String(row.SubjectID || row.SubjectId || row.subjectId || row.Subject || row.subject || "").trim();
+}
 
-async function startQuiz(t){
-  topic = t;
-  index = 0;
-  correct = 0;
-  attempted = 0;
-  selected = -1;
+function getTopicName(row){
+  return String(row.TopicName || row.Topic || row.topic || row.Name || row.name || "").trim();
+}
 
-  show("quiz");
+async function loadSubjectsAndTopics(){
+  try{
+    const [s,t] = await Promise.all([
+      apiGet("subjects"),
+      apiGet("topics")
+    ]);
 
-  document.getElementById("questionText").textContent = "Loading questions...";
-  document.getElementById("options").innerHTML = "";
-  document.getElementById("attemptedCount").textContent = "Attempted: 0";
+    subjectData = Array.isArray(s) ? s : (s.data || s.subjects || []);
+    topicData = Array.isArray(t) ? t : (t.data || t.topics || []);
 
-  try {
-    const response = await fetch(
-      API_URL + "?action=questions&subject=" +
-      encodeURIComponent(subject) +
-      "&topic=" +
-      encodeURIComponent(topic)
-    );
-
-    if (!response.ok) {
-      throw new Error("Could not load questions");
-    }
-
-    const data = await response.json();
-
-    if (!data.length) {
-      document.getElementById("questionText").textContent =
-        "No active questions found for this topic.";
-      document.getElementById("nextBtn").style.display = "none";
-      return;
-    }
-
-    quizQuestions = data;
-    document.getElementById("nextBtn").style.display = "block";
-    loadQuestion();
-
-  } catch (error) {
-    document.getElementById("questionText").textContent =
-      "Unable to load questions. Please try again.";
+    dataLoaded = true;
+    document.getElementById("subjectsList").innerHTML =
+      "Subjects are ready. Choose a test mode.";
+  }catch(error){
+    document.getElementById("subjectsList").innerHTML =
+      "Unable to load subjects. Please refresh the page and try again.";
     console.error(error);
   }
 }
-function loadQuestion(){
-  clearInterval(interval);
-  selected=-1;
 
-  let q=quizQuestions[index];
-  seconds=Number(q.timeLimit)||50;
+async function startMode(selectedMode){
+  mode = selectedMode;
+  showPage("subjectsPage");
+  const list = document.getElementById("subjectsList");
+  list.innerHTML = "Loading subjects...";
 
-  document.getElementById("timer").textContent=seconds;
-  document.getElementById("qCount").textContent=(index+1)+"/"+quizQuestions.length;
-  document.getElementById("progressBar").style.width=((index+1)/quizQuestions.length*100)+"%";
-  document.getElementById("questionText").textContent=q.question;
+  if(!dataLoaded){
+    await loadSubjectsAndTopics();
+  }
 
-  let box=document.getElementById("options");
-  box.innerHTML="";
+  if(!dataLoaded){
+    list.innerHTML = "Could not connect to the quiz server.";
+    return;
+  }
 
-  let opts=[q.optionA,q.optionB,q.optionC,q.optionD];
+  let available = subjectData;
 
-  opts.forEach((opt,i)=>{
-    let b=document.createElement("button");
-    b.className="option";
-    b.textContent=String.fromCharCode(65+i)+". "+opt;
-    b.onclick=()=>choose(i,b);
-    box.appendChild(b);
+  if(mode === "live"){
+    available = available.filter(row=>getStatus(row)==="ON");
+  }
+
+  if(available.length===0){
+    list.innerHTML = mode==="live"
+      ? "No live subjects are active right now."
+      : "No subjects found in the spreadsheet.";
+    return;
+  }
+
+  list.innerHTML = "";
+  available.forEach(row=>{
+    const id = getSubjectId(row);
+    const name = getSubjectName(row) || id;
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = name;
+    div.onclick = ()=>selectSubject(id,name);
+    list.appendChild(div);
+  });
+}
+
+function selectSubject(subjectId,subjectName){
+  subject = subjectId;
+  document.getElementById("subjectHeading").textContent = subjectName;
+  showPage("topicsPage");
+
+  const list = document.getElementById("topicsList");
+  list.innerHTML = "";
+
+  let available = topicData.filter(row=>{
+    return getTopicSubject(row)===subjectId;
   });
 
-  document.getElementById("nextBtn").textContent=index===quizQuestions.length-1?"Finish Test":"Next Question →";
+  if(mode==="live"){
+    available = available.filter(row=>getStatus(row)==="ON");
+  }
 
-  interval=setInterval(()=>{
+  if(available.length===0){
+    list.textContent = "No topics available for this subject.";
+    return;
+  }
+
+  available.forEach(row=>{
+    const name = getTopicName(row);
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = name;
+    div.onclick = ()=>startQuiz(name);
+    list.appendChild(div);
+  });
+}
+
+async function startQuiz(topicName){
+  topic = topicName;
+  index = 0;
+  correct = 0;
+  attempted = 0;
+  quizQuestions = [];
+
+  showPage("quizPage");
+  document.getElementById("questionText").textContent = "Loading questions...";
+  document.getElementById("optionsList").innerHTML = "";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextButton").disabled = true;
+
+  try{
+    const result = await apiGet("questions",{
+      subject:subject,
+      topic:topic
+    });
+
+    quizQuestions = Array.isArray(result)
+      ? result
+      : (result.data || result.questions || []);
+
+    if(quizQuestions.length===0){
+      document.getElementById("questionText").textContent =
+        "No questions are available for this topic.";
+      document.getElementById("nextButton").disabled = false;
+      document.getElementById("nextButton").textContent = "Choose Another Topic";
+      document.getElementById("nextButton").onclick = showSubjects;
+      return;
+    }
+
+    document.getElementById("nextButton").textContent = "Next Question";
+    document.getElementById("nextButton").onclick = nextQuestion;
+    document.getElementById("quizInfo").textContent =
+      subject + " • " + topic;
+
+    loadQuestion();
+  }catch(error){
+    document.getElementById("questionText").textContent =
+      "Unable to load questions. Please try again.";
+    document.getElementById("nextButton").disabled = false;
+    console.error(error);
+  }
+}
+
+function loadQuestion(){
+  clearInterval(interval);
+  selected = -1;
+  seconds = Number(quizQuestions[index].TimeLimit || quizQuestions[index].timeLimit || 50);
+
+  const q = quizQuestions[index];
+  document.getElementById("questionCount").textContent =
+    "Question " + (index+1) + " of " + quizQuestions.length;
+  document.getElementById("progressBar").style.width =
+    ((index+1)/quizQuestions.length*100) + "%";
+  document.getElementById("questionText").textContent =
+    q.Question || q.question || "Question not found";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextButton").disabled = false;
+
+  const options = [
+    q.OptionA || q.optionA || "",
+    q.OptionB || q.optionB || "",
+    q.OptionC || q.optionC || "",
+    q.OptionD || q.optionD || ""
+  ];
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  options.forEach((value,i)=>{
+    const div = document.createElement("div");
+    div.className = "option";
+    div.textContent = String.fromCharCode(65+i) + ". " + value;
+    div.onclick = ()=>choose(i);
+    list.appendChild(div);
+  });
+
+  updateTimer();
+  interval = setInterval(()=>{
     seconds--;
-    document.getElementById("timer").textContent=seconds;
+    updateTimer();
     if(seconds<=0){
       clearInterval(interval);
-      nextQuestion();
+      document.getElementById("feedback").textContent = "Time is up!";
+      disableOptions();
+      setTimeout(nextQuestion,1000);
     }
   },1000);
 }
-function choose(i,b){
-  if(selected!==-1)return;
-  selected=i;
-  attempted++;
 
-  document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+quizQuestions.length;
+function updateTimer(){
+  document.getElementById("timer").textContent = seconds + " sec";
+}
+
+function getCorrectAnswer(q){
+  return String(q.CorrectAnswer || q.correctAnswer || "").trim().toUpperCase();
+}
+
+function choose(i){
+  if(selected!==-1) return;
+
+  selected = i;
+  attempted++;
   clearInterval(interval);
 
-  let q=quizQuestions[index];
-  let answer=String(q.correctAnswer).trim().toUpperCase();
-  let options=[q.optionA,q.optionB,q.optionC,q.optionD];
+  const q = quizQuestions[index];
+  const correctAnswer = getCorrectAnswer(q);
+  const correctIndex = ["A","B","C","D"].indexOf(correctAnswer);
+  const options = document.querySelectorAll(".option");
 
-  let correctIndex=-1;
-
-  if(["A","B","C","D"].includes(answer)){
-    correctIndex=answer.charCodeAt(0)-65;
-  }
-  else if(["1","2","3","4"].includes(answer)){
-    correctIndex=Number(answer)-1;
-  }
-  else{
-    correctIndex=options.findIndex(opt=>String(opt).trim().toUpperCase()===answer);
-  }
-
-  document.querySelectorAll("#options button").forEach((x,j)=>{
-    x.disabled=true;
-
-    if(j===correctIndex){
-      x.style.background="#166534";
-    }
-    else if(j===i){
-      x.style.background="#991b1b";
-    }
+  options.forEach((option,j)=>{
+    option.classList.add("disabled");
+    if(j===correctIndex) option.classList.add("correct");
   });
 
   if(i===correctIndex){
     correct++;
+    document.getElementById("feedback").textContent = "Correct answer!";
+    document.getElementById("feedback").style.color = "#39d98a";
+  }else{
+    options[i].classList.add("wrong");
+    document.getElementById("feedback").textContent =
+      "Incorrect. Correct answer: " + correctAnswer;
+    document.getElementById("feedback").style.color = "#ff6377";
   }
+}
+
+function disableOptions(){
+  document.querySelectorAll(".option").forEach(option=>{
+    option.classList.add("disabled");
+  });
 }
 
 function nextQuestion(){
   clearInterval(interval);
 
-  if(index<quizQuestions.length-1){
+  if(quizQuestions.length===0){
+    showSubjects();
+    return;
+  }
+
+  if(index < quizQuestions.length-1){
     index++;
     loadQuestion();
   }else{
@@ -532,340 +381,34 @@ function nextQuestion(){
 
 function finish(){
   clearInterval(interval);
-  show("result");
+  showPage("resultPage");
 
-  let total=quizQuestions.length;
+  const total = quizQuestions.length;
+  const percentage = total ? Math.round(correct/total*100) : 0;
 
-  document.getElementById("score").textContent=correct+"/"+total;
-
-  let pct=total>0?Math.round(correct/total*100):0;
-
-  document.getElementById("percentage").textContent=pct+"%";
-
-  document.getElementById("resultMessage").textContent=
-    "Subject: "+subject+
-    " | Topic: "+topic+
-    " | Attempted: "+attempted+"/"+total+
-    " | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
+  document.getElementById("finalScore").textContent =
+    correct + " / " + total;
+  document.getElementById("finalDetails").textContent =
+    "Attempted: " + attempted + " | Correct: " + correct +
+    " | Incorrect or skipped: " + (total-correct) +
+    " | Percentage: " + percentage + "%";
 }
+
 function restart(){
-startQuiz(topic);
+  startQuiz(topic);
 }
 
-async function loadSubjectsAndTopics() {
-  try {
-    const subjectResponse = await fetch(API_URL + "?action=subjects");
-    const topicResponse = await fetch(API_URL + "?action=topics");
-
-    if (!subjectResponse.ok || !topicResponse.ok) {
-      throw new Error("Could not load spreadsheet data");
-    }
-
-    subjectData = await subjectResponse.json();
-    topicData = await topicResponse.json();
-
-    subjects = {};
-
-    subjectData.forEach(s => {
-      subjects[s.subjectName] = topicData
-        .filter(t => t.subjectId === s.subjectId)
-        .map(t => t.topicName);
-    });
-
-    dataLoaded = true;
-
-    console.log("Subjects loaded:", subjectData);
-    console.log("Topics loaded:", topicData);
-
-  } catch (error) {
-    console.error("Loading error:", error);
-    alert("Could not load subjects and topics. Please check your internet connection.");
-  }
+function showSubjects(){
+  showPage("subjectsPage");
+  startMode(mode);
 }
 
+function goHome(){
+  clearInterval(interval);
+  showPage("home");
+}
 
 loadSubjectsAndTopics();
-
-</script>
-</body>
-</html>
-
-let mode="practice",subject="",topic="",index=0,correct=0,attempted=0,selected=-1,seconds=50,interval=null;
-let quizQuestions = [];
-function show(id){
-["home","subjects","topics","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hide"));
-document.getElementById(id).classList.remove("hide");
-}
-
-function goHome(){clearInterval(interval);show("home");}
-
-async function startMode(m) {
-  mode = m;
-
-  if (!dataLoaded) {
-    await loadSubjectsAndTopics();
-  }
-
-  show("subjects");
-
-  const list = document.getElementById("subjectList");
-  list.innerHTML = "";
-
-  const availableSubjects = subjectData.filter(s =>
-    m === "live"
-      ? String(s.status).trim().toUpperCase() === "ON"
-      : true
-  );
-
-  availableSubjects.forEach(s => {
-    let b = document.createElement("button");
-    b.textContent = s.subjectName;
-    b.className = "secondary";
-
-    if (m === "live") {
-      b.innerHTML = '<span class="live-light"></span>' + s.subjectName + ' LIVE';
-    }
-
-    b.onclick = () => selectSubject(s.subjectId);
-    list.appendChild(b);
-  });
-
-  if (availableSubjects.length === 0) {
-    list.textContent = m === "live"
-      ? "No live subjects are available right now."
-      : "No subjects found.";
-  }
-}
-
-function selectSubject(subjectId) {
-  const selectedSubject = subjectData.find(s => s.subjectId === subjectId);
-
-  if (!selectedSubject) return;
-
-  subject = selectedSubject.subjectName;
-
-  show("topics");
-
-  document.getElementById("topicTitle").textContent = subject + " Topics";
-
-  const list = document.getElementById("topicList");
-  list.innerHTML = "";
-
-  const availableTopics = topicData.filter(t =>
-    t.subjectId === subjectId &&
-    (
-      mode === "live"
-        ? String(t.status).trim().toUpperCase() === "ON"
-        : true
-    )
-  );
-
-  availableTopics.forEach(t => {
-    let b = document.createElement("button");
-    b.textContent = t.topicName;
-    b.className = "secondary";
-    b.onclick = () => startQuiz(t.topicName);
-    list.appendChild(b);
-  });
-
-  if (availableTopics.length === 0) {
-    list.textContent = mode === "live"
-      ? "No live topics are available in this subject."
-      : "No topics found.";
-  }
-}
-
-
-
-
-
-async function startQuiz(t){
-  topic = t;
-  index = 0;
-  correct = 0;
-  attempted = 0;
-  selected = -1;
-
-  show("quiz");
-
-  document.getElementById("questionText").textContent = "Loading questions...";
-  document.getElementById("options").innerHTML = "";
-  document.getElementById("attemptedCount").textContent = "Attempted: 0";
-
-  try {
-    const response = await fetch(
-      API_URL + "?action=questions&subject=" +
-      encodeURIComponent(subject) +
-      "&topic=" +
-      encodeURIComponent(topic)
-    );
-
-    if (!response.ok) {
-      throw new Error("Could not load questions");
-    }
-
-    const data = await response.json();
-
-    if (!data.length) {
-      document.getElementById("questionText").textContent =
-        "No active questions found for this topic.";
-      document.getElementById("nextBtn").style.display = "none";
-      return;
-    }
-
-    quizQuestions = data;
-    document.getElementById("nextBtn").style.display = "block";
-    loadQuestion();
-
-  } catch (error) {
-    document.getElementById("questionText").textContent =
-      "Unable to load questions. Please try again.";
-    console.error(error);
-  }
-}
-function loadQuestion(){
-  clearInterval(interval);
-  selected=-1;
-
-  let q=quizQuestions[index];
-  seconds=Number(q.timeLimit)||50;
-
-  document.getElementById("timer").textContent=seconds;
-  document.getElementById("qCount").textContent=(index+1)+"/"+quizQuestions.length;
-  document.getElementById("progressBar").style.width=((index+1)/quizQuestions.length*100)+"%";
-  document.getElementById("questionText").textContent=q.question;
-
-  let box=document.getElementById("options");
-  box.innerHTML="";
-
-  let opts=[q.optionA,q.optionB,q.optionC,q.optionD];
-
-  opts.forEach((opt,i)=>{
-    let b=document.createElement("button");
-    b.className="option";
-    b.textContent=String.fromCharCode(65+i)+". "+opt;
-    b.onclick=()=>choose(i,b);
-    box.appendChild(b);
-  });
-
-  document.getElementById("nextBtn").textContent=index===quizQuestions.length-1?"Finish Test":"Next Question →";
-
-  interval=setInterval(()=>{
-    seconds--;
-    document.getElementById("timer").textContent=seconds;
-    if(seconds<=0){
-      clearInterval(interval);
-      nextQuestion();
-    }
-  },1000);
-}
-function choose(i,b){
-  if(selected!==-1)return;
-  selected=i;
-  attempted++;
-
-  document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+quizQuestions.length;
-  clearInterval(interval);
-
-  let q=quizQuestions[index];
-  let answer=String(q.correctAnswer).trim().toUpperCase();
-  let options=[q.optionA,q.optionB,q.optionC,q.optionD];
-
-  let correctIndex=-1;
-
-  if(["A","B","C","D"].includes(answer)){
-    correctIndex=answer.charCodeAt(0)-65;
-  }
-  else if(["1","2","3","4"].includes(answer)){
-    correctIndex=Number(answer)-1;
-  }
-  else{
-    correctIndex=options.findIndex(opt=>String(opt).trim().toUpperCase()===answer);
-  }
-
-  document.querySelectorAll("#options button").forEach((x,j)=>{
-    x.disabled=true;
-
-    if(j===correctIndex){
-      x.style.background="#166534";
-    }
-    else if(j===i){
-      x.style.background="#991b1b";
-    }
-  });
-
-  if(i===correctIndex){
-    correct++;
-  }
-}
-
-function nextQuestion(){
-  clearInterval(interval);
-
-  if(index<quizQuestions.length-1){
-    index++;
-    loadQuestion();
-  }else{
-    finish();
-  }
-}
-
-function finish(){
-  clearInterval(interval);
-  show("result");
-
-  let total=quizQuestions.length;
-
-  document.getElementById("score").textContent=correct+"/"+total;
-
-  let pct=total>0?Math.round(correct/total*100):0;
-
-  document.getElementById("percentage").textContent=pct+"%";
-
-  document.getElementById("resultMessage").textContent=
-    "Subject: "+subject+
-    " | Topic: "+topic+
-    " | Attempted: "+attempted+"/"+total+
-    " | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
-}
-function restart(){
-startQuiz(topic);
-}
-
-async function loadSubjectsAndTopics() {
-  try {
-    const subjectResponse = await fetch(API_URL + "?action=subjects");
-    const topicResponse = await fetch(API_URL + "?action=topics");
-
-    if (!subjectResponse.ok || !topicResponse.ok) {
-      throw new Error("Could not load spreadsheet data");
-    }
-
-    subjectData = await subjectResponse.json();
-    topicData = await topicResponse.json();
-
-    subjects = {};
-
-    subjectData.forEach(s => {
-      subjects[s.subjectName] = topicData
-        .filter(t => t.subjectId === s.subjectId)
-        .map(t => t.topicName);
-    });
-
-    dataLoaded = true;
-
-    console.log("Subjects loaded:", subjectData);
-    console.log("Topics loaded:", topicData);
-
-  } catch (error) {
-    console.error("Loading error:", error);
-    alert("Could not load subjects and topics. Please check your internet connection.");
-  }
-}
-
-
-loadSubjectsAndTopics();
-
 </script>
 </body>
 </html>
