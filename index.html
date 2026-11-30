@@ -29,8 +29,33 @@ button:disabled{opacity:.5}
 .hide{display:none}
 .progress{height:8px;background:#1e293b;border-radius:10px;overflow:hidden;margin:14px 0}
 .progress div{height:100%;background:#60a5fa;width:0}
+
 #timer{color:#fbbf24;font-weight:bold}
 .topic{display:block}
+
+.live-light{
+  display:inline-block;
+  width:13px;
+  height:13px;
+  background:#ff0000;
+  border-radius:50%;
+  margin-right:8px;
+  box-shadow:0 0 12px #ff0000;
+  animation:livePulse 0.8s infinite ease-in-out;
+}
+
+@keyframes livePulse{
+  0%,100%{
+    transform:scale(1);
+    opacity:1;
+    box-shadow:0 0 15px #ff0000;
+  }
+  50%{
+    transform:scale(0.35);
+    opacity:0.35;
+    box-shadow:0 0 2px #ff0000;
+  }
+}
 </style>
 </head>
 <body>
@@ -169,7 +194,7 @@ b.textContent=s;
 b.className="secondary";
 if(m==="live"){
   if(liveSubjects[s]){
-    b.textContent="🟢 "+s+" LIVE";
+    b.innerHTML='<span class="live-light"></span>'+s+' LIVE';
   }else{
     b.textContent="🔒 "+s+" (Not Available)";
     b.disabled=true;
