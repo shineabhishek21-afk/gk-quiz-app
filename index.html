@@ -352,27 +352,33 @@ correct++;
 
 
 function nextQuestion(){
-clearInterval(interval);
-if(index<sample.length-1){
-index++;
-loadQuestion();
-}else finish();
+  clearInterval(interval);
+
+  if(index<quizQuestions.length-1){
+    index++;
+    loadQuestion();
+  }else{
+    finish();
+  }
 }
 
 function finish(){
-show("result");
+  clearInterval(interval);
+  show("result");
 
-document.getElementById("score").textContent=correct+"/"+sample.length;
+  let total=quizQuestions.length;
 
-let pct=Math.round(correct/sample.length*100);
+  document.getElementById("score").textContent=correct+"/"+total;
 
-document.getElementById("percentage").textContent=pct+"%";
+  let pct=total>0?Math.round(correct/total*100):0;
 
-document.getElementById("resultMessage").textContent=
-"Subject: "+subject+
-" | Topic: "+topic+
-" | Attempted: "+attempted+"/"+sample.length+
-" | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
+  document.getElementById("percentage").textContent=pct+"%";
+
+  document.getElementById("resultMessage").textContent=
+    "Subject: "+subject+
+    " | Topic: "+topic+
+    " | Attempted: "+attempted+"/"+total+
+    " | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
 }
 function restart(){
 startQuiz(topic);
