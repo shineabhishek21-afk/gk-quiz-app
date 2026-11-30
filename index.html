@@ -88,9 +88,10 @@ button:disabled{opacity:.5}
 <div class="card">
 <div class="grid">
 <div class="stat"><strong id="qCount">1/5</strong><span class="small">Question</span></div>
-<div class="stat"><strong id="timer">15</strong><span class="small">Seconds</span></div>
+<div class="stat"><strong id="timer">50</strong><span class="small">Seconds</span></div>
 </div>
 <div class="progress"><div id="progressBar"></div></div>
+<p id="attemptedCount">Attempted: 0 / 5</p>  
 <p id="questionText"></p>
 <div id="options"></div>
 <button id="nextBtn" onclick="nextQuestion()">Next Question →</button>
@@ -144,7 +145,7 @@ const sample=[
 {q:"Which is the largest ocean on Earth?",o:["Atlantic","Indian","Arctic","Pacific"],a:3}
 ];
 
-let mode="practice",subject="",topic="",index=0,correct=0,selected=-1,seconds=15,interval=null;
+let mode="practice",subject="",topic="",index=0,correct=0,attempted=0,selected=-1,seconds=50,interval=null;
 
 function show(id){
 ["home","subjects","topics","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hide"));
@@ -187,14 +188,16 @@ function startQuiz(t){
 topic=t;
 index=0;
 correct=0;
+attempted=0;  
 selected=-1;
 show("quiz");
-loadQuestion();
+  
+document.getElementById("attemptedCount").textContent="Attempted: 0 / "+sample.length;loadQuestion();
 }
 
 function loadQuestion(){
 clearInterval(interval);
-seconds=15;
+seconds=50;
 selected=-1;
 document.getElementById("timer").textContent=seconds;
 document.getElementById("qCount").textContent=(index+1)+"/"+sample.length;
@@ -220,13 +223,28 @@ if(seconds<=0){clearInterval(interval);nextQuestion();}
 function choose(i,b){
 if(selected!==-1)return;
 selected=i;
+attempted++;
+document.getElementById("attemptedCount").textContent="Attempted: "+attempted+" / "+sample.length;  
 clearInterval(interval);
+
 document.querySelectorAll("#options button").forEach((x,j)=>{
 x.disabled=true;
-if(j===sample[index].a)x.style.background="#166534";
-else if(j===i)x.style.background="#991b1b";
+
+if(j===sample[index].a){
+x.style.background="#166534";
+}
+else if(j===i){
+x.style.background="#991b1b";
+}
 });
-if(i===sample[index].a)correct++;
+
+if(i===sample[index].a){
+correct++;
+alert("Correct Answer! Well done.");
+}
+else{
+alert("Incorrect Answer. The correct answer is: "+sample[index].o[sample[index].a]);
+}
 }
 
 function nextQuestion(){
@@ -239,13 +257,19 @@ loadQuestion();
 
 function finish(){
 show("result");
-document.getElementById("score").textContent=correct+"/"+sample.length;
-let pct=Math.round(correct/sample.length*100);
-document.getElementById("percentage").textContent=pct+"%";
-document.getElementById("resultMessage").textContent=
-"Subject: "+subject+" | Topic: "+topic+" | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
-}
 
+document.getElementById("score").textContent=correct+"/"+sample.length;
+
+let pct=Math.round(correct/sample.length*100);
+
+document.getElementById("percentage").textContent=pct+"%";
+
+document.getElementById("resultMessage").textContent=
+"Subject: "+subject+
+" | Topic: "+topic+
+" | Attempted: "+attempted+"/"+sample.length+
+" | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
+}
 function restart(){
 startQuiz(topic);
 }
