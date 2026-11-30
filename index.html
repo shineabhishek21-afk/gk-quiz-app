@@ -159,13 +159,21 @@ mode=m;
 show("subjects");
 const list=document.getElementById("subjectList");
 list.innerHTML="";
-const liveSubjects=["History","Geography"];
+const liveSubjects = {
+  "History": true,
+  "Geography": true
+};
 Object.keys(subjects).forEach(s=>{
 let b=document.createElement("button");
 b.textContent=s;
 b.className="secondary";
-if(m==="live" && liveSubjects.includes(s)){
-b.textContent="🟢 "+s+"  LIVE";
+if(m==="live"){
+  if(liveSubjects[s]){
+    b.textContent="🟢 "+s+" LIVE";
+  }else{
+    b.textContent="🔒 "+s+" (Not Available)";
+    b.disabled=true;
+  }
 }
 b.onclick=()=>selectSubject(s);
 list.appendChild(b);
