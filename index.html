@@ -143,22 +143,10 @@ button:disabled{opacity:.5}
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbyrl0lxCGxsD5nZG6v9zpaXOextJiCz7023tAgdtqrvC6aDlP0rQKhR8fGLWrkHY8M_Uw/exec";
-const subjects={
-"History":["Ancient History","Medieval History","Modern History","World History"],
-"Geography":["Indian Geography","World Geography","Physical Geography"],
-"Indian Polity":["Constitution","Fundamental Rights","Fundamental Duties","Parliament","President","Prime Minister","Judiciary","Government"],
-"Mathematics":["Arithmetic","Algebra","Geometry","Mensuration","Trigonometry"],
-"Current Affairs":["National Current Affairs","International Current Affairs","Sports","Awards","Appointments","Important Days","Science and Technology"],
-"Physics":["Mechanics","Heat","Light","Sound","Electricity","Magnetism"],
-"Chemistry":["Atomic Structure","Elements","Compounds","Acids and Bases","Metals and Non-metals"],
-"Biology":["Human Biology","Cell Biology","Genetics","Human Diseases"],
-"Information Technology (IT)":["Computer Fundamentals","Hardware","Software","Internet","Networking","Cyber Security"],
-"Economics":["Indian Economy","Basic Economics","Banking","Budget","Economic Planning"],
-"Zoology":["Animal Kingdom","Animal Classification","Human Physiology","Animal Diversity"],
-"Botany":["Plant Kingdom","Plant Anatomy","Plant Physiology","Plant Diversity"],
-"English":["Grammar","Comprehension","Sentence Correction"],
-"English Vocabulary":["Synonyms","Antonyms","One Word Substitution","Idioms and Phrases","Phrasal Verbs","Spelling","Word Meanings"]
-};
+let subjects = {};
+let subjectData = [];
+let topicData = [];
+let dataLoaded = false;  
   
 
 
@@ -179,46 +167,85 @@ document.getElementById(id).classList.remove("hide");
 
 function goHome(){clearInterval(interval);show("home");}
 
-function startMode(m){
-mode=m;
-show("subjects");
-const list=document.getElementById("subjectList");
-list.innerHTML="";
-const liveSubjects = {
-  "History": true,
-  "Geography": true
-};
-Object.keys(subjects).forEach(s=>{
-let b=document.createElement("button");
-b.textContent=s;
-b.className="secondary";
-if(m==="live"){
-  if(liveSubjects[s]){
-    b.innerHTML='<span class="live-light"></span>'+s+' LIVE';
-  }else{
-    b.textContent="🔒 "+s+" (Not Available)";
-    b.disabled=true;
+async function startMode(m) {
+  mode = m;
+
+  if (!dataLoaded) {
+    await loadSubjectsAndTopics();
+  }
+
+  show("subjects");
+
+  const list = document.getElementById("subjectList");
+  list.innerHTML = "";
+
+  const availableSubjects = subjectData.filter(s =>
+    m === "live"
+      ? String(s.status).trim().toUpperCase() === "ON"
+      : true
+  );
+
+  availableSubjects.forEach(s => {
+    let b = document.createElement("button");
+    b.textContent = s.subjectName;
+    b.className = "secondary";
+
+    if (m === "live") {
+      b.innerHTML = '<span class="live-light"></span>' + s.subjectName + ' LIVE';
+    }
+
+    b.onclick = () => selectSubject(s.subjectId);
+    list.appendChild(b);
+  });
+
+  if (availableSubjects.length === 0) {
+    list.textContent = m === "live"
+      ? "No live subjects are available right now."
+      : "No subjects found.";
   }
 }
-b.onclick=()=>selectSubject(s);
-list.appendChild(b);
-});
+
+function selectSubject(subjectId) {
+  const selectedSubject = subjectData.find(s => s.subjectId === subjectId);
+
+  if (!selectedSubject) return;
+
+  subject = selectedSubject.subjectName;
+
+  show("topics");
+
+  document.getElementById("topicTitle").textContent = subject + " Topics";
+
+  const list = document.getElementById("topicList");
+  list.innerHTML = "";
+
+  const availableTopics = topicData.filter(t =>
+    t.subjectId === subjectId &&
+    (
+      mode === "live"
+        ? String(t.status).trim().toUpperCase() === "ON"
+        : true
+    )
+  );
+
+  availableTopics.forEach(t => {
+    let b = document.createElement("button");
+    b.textContent = t.topicName;
+    b.className = "secondary";
+    b.onclick = () => startQuiz(t.topicName);
+    list.appendChild(b);
+  });
+
+  if (availableTopics.length === 0) {
+    list.textContent = mode === "live"
+      ? "No live topics are available in this subject."
+      : "No topics found.";
+  }
 }
 
-function selectSubject(s){
-subject=s;
-show("topics");
-document.getElementById("topicTitle").textContent=s+" Topics";
-let list=document.getElementById("topicList");
-list.innerHTML="";
-subjects[s].forEach(t=>{
-let b=document.createElement("button");
-b.textContent=t;
-b.className="secondary";
-b.onclick=()=>startQuiz(t);
-list.appendChild(b);
-});
-}
+
+
+
 
 function startQuiz(t){
 topic=t;
@@ -305,21 +332,38 @@ document.getElementById("resultMessage").textContent=
 function restart(){
 startQuiz(topic);
 }
+
 async function loadSubjectsAndTopics() {
   try {
     const subjectResponse = await fetch(API_URL + "?action=subjects");
     const topicResponse = await fetch(API_URL + "?action=topics");
 
-    const subjectData = await subjectResponse.json();
-    const topicData = await topicResponse.json();
+    if (!subjectResponse.ok || !topicResponse.ok) {
+      throw new Error("Could not load spreadsheet data");
+    }
+
+    subjectData = await subjectResponse.json();
+    topicData = await topicResponse.json();
+
+    subjects = {};
+
+    subjectData.forEach(s => {
+      subjects[s.subjectName] = topicData
+        .filter(t => t.subjectId === s.subjectId)
+        .map(t => t.topicName);
+    });
+
+    dataLoaded = true;
 
     console.log("Subjects loaded:", subjectData);
     console.log("Topics loaded:", topicData);
 
   } catch (error) {
     console.error("Loading error:", error);
+    alert("Could not load subjects and topics. Please check your internet connection.");
   }
 }
+
 
 loadSubjectsAndTopics();
 
