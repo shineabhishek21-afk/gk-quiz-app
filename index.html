@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>GK Quiz Arena</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: auto;
+      padding: 24px 18px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .profile {
+      background: #1e293b;
+      padding: 10px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      padding: 28px 22px;
+      border-radius: 24px;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #e0e7ff;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 16px;
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .action-card:active {
+      transform: scale(.98);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      font-size: 28px;
+      background: #334155;
+    }
+
+    .live .icon {
+      background: #1d4ed8;
+    }
+
+    .reattempt .icon {
+      background: #6d28d9;
+    }
+
+    .action-card h2 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .action-card p {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .arrow {
+      margin-left: auto;
+      color: #94a3b8;
+      font-size: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: #1e293b;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid #334155;
+    }
+
+    .stat strong {
+      font-size: 22px;
+      color: #60a5fa;
+      display: block;
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 35px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">GK ARENA</div>
+      <div class="profile">👤 Participant</div>
+    </header>
+
+    <section class="hero">
+      <h1>Challenge<br>your knowledge.</h1>
+      <p>Test your skills, compete with others and improve every day.</p>
+    </section>
+
+    <h2 class="section-title">Choose your mode</h2>
+
+    <div class="actions">
+
+      <div class="action-card live" onclick="openLiveTest()">
+        <div class="icon">⚡</div>
+        <div>
+          <h2>Live Test</h2>
+          <p>Join currently available tests</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="action-card reattempt" onclick="openReattempt()">
+        <div class="icon">🔄</div>
+        <div>
+          <h2>Reattempt</h2>
+          <p>Practice tests again</p>
+        </div>
+        <div class="arrow">›</div>
+      </div>
+
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>50 sec</strong>
+        <span>Per question</span>
+      </div>
+
+      <div class="stat">
+        <strong>∞</strong>
+        <span>Practice attempts</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      GK Arena · Learn · Practice · Compete
+    </div>
+
+  </div>
+
+  <script>
+    function openLiveTest() {
+      alert("Live Test section will be connected next.");
+    }
+
+    function openReattempt() {
+      alert("Reattempt section will be connected next.");
+    }
+  </script>
+
+</body>
+</html>
