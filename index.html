@@ -159,7 +159,7 @@ const sample=[
 ];
 
 let mode="practice",subject="",topic="",index=0,correct=0,attempted=0,selected=-1,seconds=50,interval=null;
-
+let quizQuestions = [];
 function show(id){
 ["home","subjects","topics","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hide"));
 document.getElementById(id).classList.remove("hide");
