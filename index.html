@@ -159,10 +159,14 @@ mode=m;
 show("subjects");
 const list=document.getElementById("subjectList");
 list.innerHTML="";
+const liveSubjects=["History","Geography"];
 Object.keys(subjects).forEach(s=>{
 let b=document.createElement("button");
 b.textContent=s;
 b.className="secondary";
+if(m==="live" && liveSubjects.includes(s)){
+b.textContent="🟢 "+s+"  LIVE";
+}
 b.onclick=()=>selectSubject(s);
 list.appendChild(b);
 });
