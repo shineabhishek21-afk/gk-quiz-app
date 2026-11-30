@@ -327,6 +327,35 @@ function loadQuestion(){
     }
   },1000);
 }
+function nextQuestion(){
+  clearInterval(interval);
+
+  if(index<quizQuestions.length-1){
+    index++;
+    loadQuestion();
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+  clearInterval(interval);
+  show("result");
+
+  let total=quizQuestions.length;
+
+  document.getElementById("score").textContent=correct+"/"+total;
+
+  let pct=total>0?Math.round(correct/total*100):0;
+
+  document.getElementById("percentage").textContent=pct+"%";
+
+  document.getElementById("resultMessage").textContent=
+    "Subject: "+subject+
+    " | Topic: "+topic+
+    " | Attempted: "+attempted+"/"+total+
+    " | "+(pct>=80?"Excellent performance!":pct>=50?"Good effort! Keep practising.":"Keep learning and try again!");
+}  
 function choose(i,b){
 if(selected!==-1)return;
 selected=i;
